@@ -176,18 +176,9 @@
     background: var(--coral);
   }
 
-  .piano-hint {
-    text-align: center;
-    font-size: 13px;
-    color: var(--coral-soft);
-    padding: 10px 0;
-    background: rgba(0,0,0,0.2);
-    font-weight: 600;
-  }
-
   /* ---------- INTRO ---------- */
   .intro {
-    position: relative; padding: 60px 6vw; text-align: center;
+    position: relative; padding: 60px 6vw 30px; text-align: center;
   }
   .intro p {
     max-width: 750px; margin: 0 auto;
@@ -196,39 +187,96 @@
   }
   .intro strong { color: var(--coral-soft); font-weight: 700; }
 
-  /* ---------- PROMO BOX ---------- */
-  .promo { max-width: 760px; margin: 20px auto; padding: 0 6vw; }
+  /* ---------- PREMIUM ANIMATED PROMO BOX ---------- */
+  .promo { max-width: 760px; margin: 30px auto; padding: 0 6vw; }
 
   .promo-inner {
-    background: linear-gradient(120deg, var(--coral) 0%, var(--coral-soft) 100%);
-    border-radius: 25px; padding: 40px 30px; text-align: center;
-    color: var(--purple-deep); position: relative;
-    box-shadow: 0 15px 35px rgba(232, 145, 107, 0.3);
-    animation: gentleFloat 4s ease-in-out infinite;
-  }
-  @keyframes gentleFloat {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); box-shadow: 0 20px 45px rgba(232, 145, 107, 0.4); }
+    background: linear-gradient(135deg, #e8916b 0%, #ffaa85 50%, #f0ab84 100%);
+    background-size: 200% auto;
+    border-radius: 24px; 
+    padding: 40px 30px; 
+    text-align: center;
+    color: var(--purple-deep); 
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(232, 145, 107, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    animation: smoothFloat 5s ease-in-out infinite, gradientFlow 6s ease infinite;
   }
 
-  .promo-icon { display: inline-block; font-size: 45px; margin-bottom: 10px; }
-  .promo h2 { font-size: clamp(24px, 4.5vw, 34px); font-weight: 800; margin-bottom: 5px; }
+  /* Beautiful floating and shifting animations */
+  @keyframes smoothFloat {
+    0%, 100% { transform: translateY(0) scale(1); box-shadow: 0 15px 35px rgba(232, 145, 107, 0.35); }
+    50% { transform: translateY(-8px) scale(1.01); box-shadow: 0 25px 50px rgba(232, 145, 107, 0.5); }
+  }
+
+  @keyframes gradientFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Glowing light reflection that sweeps across the entire box */
+  .promo-inner::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -150%;
+    width: 80%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transform: skewX(-30deg);
+    animation: sweepingShine 4s infinite ease-in-out;
+  }
+
+  @keyframes sweepingShine {
+    0% { left: -150%; }
+    50%, 100% { left: 200%; }
+  }
+
+  .promo-icon { 
+    display: inline-block; 
+    font-size: 46px; 
+    margin-bottom: 10px; 
+    animation: gentleWiggle 2.5s infinite ease-in-out;
+  }
+  
+  @keyframes gentleWiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-8deg); }
+    75% { transform: rotate(8deg); }
+  }
+
+  .promo h2 { font-size: clamp(26px, 4.5vw, 34px); font-weight: 800; margin-bottom: 6px; letter-spacing: -0.5px; }
+  .promo p { font-size: 17px; font-weight: 600; opacity: 0.95; }
   
   .coupon-chip {
-    display: inline-flex; align-items: center; gap: 10px;
-    background: var(--purple-deep); color: #fff;
-    border: 2px dashed rgba(255,255,255,0.4);
-    padding: 12px 28px; border-radius: 15px;
-    font-weight: 800; font-size: 24px; letter-spacing: 4px;
-    margin-top: 15px;
-    transition: transform 0.2s;
+    display: inline-flex; 
+    align-items: center; 
+    gap: 12px;
+    background: var(--purple-deep); 
+    color: #fff;
+    border: 2px dashed rgba(232, 145, 107, 0.6);
+    padding: 14px 36px; 
+    border-radius: 16px;
+    font-weight: 900; 
+    font-size: 26px; 
+    letter-spacing: 5px;
+    margin-top: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    animation: rhythmicPulse 2s infinite ease-in-out;
+    transition: transform 0.2s, border-color 0.2s;
   }
-  .coupon-chip:hover { transform: scale(1.05); }
+
+  @keyframes rhythmicPulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
+    50% { transform: scale(1.04); box-shadow: 0 12px 28px rgba(0,0,0,0.45), 0 0 15px rgba(232, 145, 107, 0.3); border-color: #fff; }
+  }
+
+  .coupon-chip:hover { transform: scale(1.08); cursor: pointer; }
 
   /* ---------- PATHS / CARDS ---------- */
   .paths {
     display: grid; grid-template-columns: 1fr 1fr; gap: 30px;
-    max-width: 1080px; margin: 50px auto 0; padding: 0 6vw 100px;
+    max-width: 1080px; margin: 20px auto 0; padding: 0 6vw 100px;
   }
   @media (max-width: 760px) { .paths { grid-template-columns: 1fr; } }
 
@@ -242,20 +290,12 @@
   }
 
   .path-card:hover {
-    transform: translateY(-10px);
+    transform: translateY(-8px);
     border-color: var(--coral);
     box-shadow: 0 20px 40px rgba(0,0,0,0.3), 0 0 20px rgba(232,145,107,0.15);
   }
 
-  .path-eyebrow {
-    color: var(--coral); font-weight: 800; font-size: 14px; letter-spacing: 2px;
-    display: flex; align-items: center; gap: 8px;
-  }
-  .path-eyebrow::before {
-    content: ""; width: 8px; height: 8px; background: var(--coral); border-radius: 50%;
-  }
-
-  .path-title { font-size: clamp(22px, 2.5vw, 28px); color: var(--paper); }
+  .path-title { font-size: clamp(22px, 2.5vw, 28px); color: var(--paper); line-height: 1.4; }
   .path-card p { color: #d9d0ec; font-size: 16px; line-height: 1.7; }
 
   .cta {
@@ -322,7 +362,7 @@
     <div class="hero-rule"></div>
   </header>
 
-  <!-- PLAYABLE PIANO KEYS -->
+  <!-- PLAYABLE PIANO KEYS (Pure discovery) -->
   <div class="keys-divider" id="piano-keys">
     <div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div>
     <div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div>
@@ -331,46 +371,44 @@
     <div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div>
     <div class="key"></div><div class="key"></div><div class="key"></div><div class="key"></div>
   </div>
-  <div class="piano-hint">קלידים אינטראקטיביים לנגינה</div>
 
   <!-- INTRO -->
   <section class="intro">
     <p>
-      כמה פעמים ישבת מול אורגנית או פסנתר, ורצית לנגן שיר בצורה זורמת, עשירה ומקצועית —
-      <strong>ללא צורך בתווים או אקורדים כתובים?</strong><br><br>
-      במיוחד בשבילך יצרנו 2 קורסים דיגיטליים מקצועיים, עם ליווי צמוד, בקצב שלך,
-      ואיכות הפקה מעולה לחווית למידה מושלמת.
+      כמה פעמים ישבת מול אורגנית/פסנתר ורצית לנגן שיר בצורה זורמת, עשירה ומקצועית-<br>
+      <strong>ללא צורך בתווים/אקורדים כתובים?</strong><br><br>
+      במיוחד בשבילך יצרנו 2 קורסים דיגיטליים מקצועיים עם ליווי צמוד, בקצב שלך, ואיכות הפקה ללא פשרות
     </p>
   </section>
 
-  <!-- PROMO BOX -->
+  <!-- UPGRADED PREMIUM PROMO BOX -->
   <section class="promo">
     <div class="promo-inner">
       <span class="promo-icon">🎁</span>
       <h2>הטבה מיוחדת לנרשמים!</h2>
-      <p style="font-weight: 600; margin-bottom: 12px;">50 ש"ח הנחה עם קוד קופון בלעדי</p>
+      <p>50 ש"ח הנחה עם קוד קופון בלעדי</p>
       <div class="coupon-chip">🎟️ 4529</div>
     </div>
   </section>
 
   <!-- CARDS -->
   <section class="paths" id="paths">
+    <!-- PATH 1 -->
     <div class="path-card">
-      <span class="path-eyebrow">מסלול 1</span>
-      <h3 class="path-title">לנגן משמיעה בקלות</h3>
-      <p>בואו לעבור תהליך הכשרה מקיף שיהפוך את החלום למציאות — למדו לנגן לבד, כל שיר, בקלות, עם קצב ואקורדים.</p>
+      <h3 class="path-title">מסלול 1:<br>לנגן משמיעה בקלות</h3>
+      <p>בואו לעבור תהליך הכשרה מקיף שיהפוך את החלום למציאות - בואו ללמוד לנגן לבד, כל שיר בקלות, עם קצב ואקורדים</p>
       <a class="cta" href="https://courses.harmonyaplay.com/play-by-ear" target="_blank" rel="noopener">
-        נגינה משמיעה בקלות
+        כאן לוחצים כדי לנגן לבד כל שיר
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
     </div>
 
+    <!-- PATH 2 -->
     <div class="path-card">
-      <span class="path-eyebrow">מסלול 2</span>
-      <h3 class="path-title">לנגן אקורדים מקצועיים</h3>
-      <p>נמאס לכם לנגן כל הזמן את אותם אקורדים פשוטים? למדו איך לשדרג את האקורדים שלכם, בלי להסתבך בתאוריה מורכבת.</p>
+      <h3 class="path-title">מסלול 2:<br>לנגן אקורדים מקצועיים</h3>
+      <p>נמאס לכם לנגן כל הזמן את אותם אקורדים פשוטים? בואו תלמדו איך לשדרג את האקורדים שלכם בלי להסתבך בתאוריה מורכבת</p>
       <a class="cta" href="https://courses.harmonyaplay.com/music-theory" target="_blank" rel="noopener">
-        נגינת אקורדים מקצועיים
+        כאן לוחצים כדי לנגן אקורדים מקצועיים
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
     </div>
